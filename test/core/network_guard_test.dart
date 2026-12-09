@@ -52,4 +52,39 @@ void main() {
     );
     expect(failure, const ServerFailure('Invalid credentials', statusCode: 400));
   });
+
+  test('maps 403 to ForbiddenFailure', () async {
+    final failure = await failureOf(
+      DioException.badResponse(
+        statusCode: 403,
+        requestOptions: requestOptions,
+        response: Response(
+          requestOptions: requestOptions,
+          statusCode: 403,
+          data: {'title': 'Forbidden'},
+        ),
+      ),
+    );
+    expect(failure, isA<ForbiddenFailure>());
+  });
+
+  test('reads validation messages from ProblemDetails', () async {
+    final failure = await failureOf(
+      DioException.badResponse(
+        statusCode: 400,
+        requestOptions: requestOptions,
+        response: Response(
+          requestOptions: requestOptions,
+          statusCode: 400,
+          data: {
+            'title': 'One or more validation errors occurred.',
+            'errors': {
+              'Email': ['Email đã tồn tại.'],
+            },
+          },
+        ),
+      ),
+    );
+    expect(failure, const ServerFailure('Email đã tồn tại.', statusCode: 400));
+  });
 }

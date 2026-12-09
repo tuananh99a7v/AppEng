@@ -18,7 +18,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get logout => 'Đăng xuất';
 
   @override
-  String get username => 'Tên đăng nhập';
+  String get email => 'Email';
+
+  @override
+  String get invalidEmail => 'Email không hợp lệ';
 
   @override
   String get password => 'Mật khẩu';
@@ -61,6 +64,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errorUnauthorized => 'Phiên đăng nhập hết hạn, vui lòng đăng nhập lại';
+
+  @override
+  String get errorInvalidCredentials => 'Sai email hoặc mật khẩu';
+
+  @override
+  String get errorForbidden => 'Bạn không có quyền thực hiện thao tác này';
 
   @override
   String hello(String name) {

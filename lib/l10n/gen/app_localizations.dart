@@ -111,11 +111,17 @@ abstract class AppLocalizations {
   /// **'Logout'**
   String get logout;
 
-  /// No description provided for @username.
+  /// No description provided for @email.
   ///
   /// In en, this message translates to:
-  /// **'Username'**
-  String get username;
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email address'**
+  String get invalidEmail;
 
   /// No description provided for @password.
   ///
@@ -200,6 +206,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session expired, please login again'**
   String get errorUnauthorized;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to do this'**
+  String get errorForbidden;
 
   /// No description provided for @hello.
   ///

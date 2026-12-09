@@ -12,16 +12,16 @@ class LoginUseCase implements UseCase<User, LoginParams> {
 
   @override
   Future<Result<User>> call(LoginParams params) {
-    return _repository.login(username: params.username.trim(), password: params.password);
+    return _repository.login(email: params.email.trim(), password: params.password);
   }
 }
 
 class LoginParams extends Equatable {
-  const LoginParams({required this.username, required this.password});
+  const LoginParams({required this.email, required this.password});
 
-  final String username;
+  final String email;
   final String password;
 
   @override
-  List<Object?> get props => [username, password];
+  List<Object?> get props => [email, password];
 }

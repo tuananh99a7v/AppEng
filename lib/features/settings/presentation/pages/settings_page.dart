@@ -24,11 +24,13 @@ class SettingsPage extends StatelessWidget {
             Card(
               child: ListTile(
                 leading: CircleAvatar(
-                  backgroundImage: user.avatar != null ? NetworkImage(user.avatar!) : null,
-                  child: user.avatar == null ? const Icon(Icons.person) : null,
+                  child: Icon(user.isAdministrator ? Icons.admin_panel_settings : Icons.person),
                 ),
-                title: Text(l10n.hello(user.fullName)),
-                subtitle: Text(user.email),
+                title: Text(l10n.hello(user.displayName)),
+                subtitle: Text(
+                  [user.email, if (user.roles.isNotEmpty) user.roles.join(', ')].join('\n'),
+                ),
+                isThreeLine: user.roles.isNotEmpty,
               ),
             ),
           const SizedBox(height: AppSpacing.lg),

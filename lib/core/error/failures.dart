@@ -22,8 +22,19 @@ final class NetworkFailure extends Failure {
   const NetworkFailure([super.message = 'No internet connection']);
 }
 
+/// 401 — chưa đăng nhập / phiên hết hạn.
 final class UnauthorizedFailure extends Failure {
   const UnauthorizedFailure([super.message = 'Unauthorized']);
+}
+
+/// Sai email hoặc mật khẩu (hoặc tài khoản đang bị khoá tạm).
+final class InvalidCredentialsFailure extends Failure {
+  const InvalidCredentialsFailure([super.message = 'Invalid credentials']);
+}
+
+/// 403 — đã đăng nhập nhưng không có quyền.
+final class ForbiddenFailure extends Failure {
+  const ForbiddenFailure([super.message = 'Forbidden']);
 }
 
 final class CacheFailure extends Failure {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/config/env.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -25,13 +26,17 @@ class _LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<_LoginView> {
   final _formKey = GlobalKey<FormState>();
-  // Tài khoản test của dummyjson.com
-  final _usernameController = TextEditingController(text: 'emilys');
-  final _passwordController = TextEditingController(text: 'emilyspass');
+  // DEV: điền sẵn tài khoản admin được seed ở backend (chỉ có trong môi trường Development).
+  final _emailController = TextEditingController(
+    text: Env.current.isDev ? 'administrator@localhost' : null,
+  );
+  final _passwordController = TextEditingController(
+    text: Env.current.isDev ? 'Administrator1!' : null,
+  );
 
   @override
   void dispose() {
-    _usernameController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -40,13 +45,20 @@ class _LoginViewState extends State<_LoginView> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
     context.read<LoginCubit>().submit(
-      username: _usernameController.text,
+      email: _emailController.text,
       password: _passwordController.text,
     );
   }
 
   String? _required(String? value) {
     return (value == null || value.trim().isEmpty) ? context.l10n.fieldRequired : null;
+  }
+
+  String? _email(String? value) {
+    final required = _required(value);
+    if (required != null) return required;
+    // Kiểm tra nhẹ ở client; server kiểm tra đầy đủ.
+    return value!.contains('@') ? null : context.l10n.invalidEmail;
   }
 
   @override
@@ -84,13 +96,16 @@ class _LoginViewState extends State<_LoginView> {
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     TextFormField(
-                      controller: _usernameController,
+                      controller: _emailController,
                       decoration: InputDecoration(
-                        labelText: l10n.username,
-                        prefixIcon: const Icon(Icons.person_outline),
+                        labelText: l10n.email,
+                        prefixIcon: const Icon(Icons.email_outlined),
                       ),
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
+                      autocorrect: false,
                       textInputAction: TextInputAction.next,
-                      validator: _required,
+                      validator: _email,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     BlocSelector<LoginCubit, LoginState, bool>(

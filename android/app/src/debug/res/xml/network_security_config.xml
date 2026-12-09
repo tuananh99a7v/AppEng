@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CHỈ áp dụng cho bản debug: cho phép HTTP thường để gọi backend dev
+     (http://10.0.2.2:5190 trên emulator, hoặc IP máy dev trong LAN).
+     Bản profile/release không có file này nên vẫn bắt buộc HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

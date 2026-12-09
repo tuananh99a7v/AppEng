@@ -3,7 +3,8 @@
   "appTitle": "App Core",
   "login": "Login",
   "logout": "Logout",
-  "username": "Username",
+  "email": "Email",
+  "invalidEmail": "Invalid email address",
   "password": "Password",
   "fieldRequired": "This field is required",
   "home": "Home",
@@ -18,6 +19,8 @@
   "errorNetwork": "No internet connection",
   "errorUnknown": "Something went wrong",
   "errorUnauthorized": "Session expired, please login again",
+  "errorInvalidCredentials": "Incorrect email or password",
+  "errorForbidden": "You do not have permission to do this",
   "hello": "Hello, {name}",
   "@hello": {
     "placeholders": {

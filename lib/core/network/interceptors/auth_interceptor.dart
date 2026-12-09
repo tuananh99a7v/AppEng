@@ -6,18 +6,34 @@ import '../../storage/token_storage.dart';
 import '../api_endpoints.dart';
 import '../session_events.dart';
 
-/// - Gắn `Authorization: Bearer <token>` vào mọi request (trừ khi `skipAuth`).
-/// - Khi gặp 401: refresh token một lần rồi retry request gốc.
-///   Dùng [QueuedInterceptor] để nhiều request 401 đồng thời chỉ refresh 1 lần.
+/// - Gắn `Authorization: Bearer <access token JWT>` vào mọi request (trừ khi `skipAuth`).
+/// - Khi gặp 401: refresh token rồi retry request gốc một lần.
+///
+/// Backend dùng refresh token rotation: mỗi refresh token chỉ dùng được MỘT lần, gửi lại token cũ
+/// sẽ bị coi là đánh cắp và huỷ cả phiên. Vì vậy:
+/// - [QueuedInterceptor] xử lý lần lượt từng lỗi 401;
+/// - request nào mang access token cũ mà token đã được làm mới bởi request trước ⇒ chỉ retry,
+///   không refresh lần nữa.
+/// - Chỉ đăng xuất khi server từ chối refresh token (400/401); lỗi mạng thì giữ phiên.
 class AuthInterceptor extends QueuedInterceptor {
   AuthInterceptor({
     required Dio dio,
     required TokenStorage tokenStorage,
     required SessionEvents sessionEvents,
+    Dio? refreshDio,
   }) : _dio = dio,
        _tokenStorage = tokenStorage,
        _sessionEvents = sessionEvents,
-       _refreshDio = Dio(BaseOptions(baseUrl: dio.options.baseUrl));
+       _refreshDio =
+           refreshDio ??
+           Dio(
+             BaseOptions(
+               baseUrl: dio.options.baseUrl,
+               connectTimeout: dio.options.connectTimeout,
+               receiveTimeout: dio.options.receiveTimeout,
+               contentType: Headers.jsonContentType,
+             ),
+           );
 
   final Dio _dio;
   final Dio _refreshDio;
@@ -32,7 +48,7 @@ class AuthInterceptor extends QueuedInterceptor {
     if (options.extra[skipAuthKey] != true) {
       final token = await _tokenStorage.accessToken;
       if (token != null) {
-        options.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
+        options.headers[HttpHeaders.authorizationHeader] = _bearer(token);
       }
     }
     handler.next(options);
@@ -48,27 +64,52 @@ class AuthInterceptor extends QueuedInterceptor {
       return handler.next(err);
     }
 
-    final newToken = await _refreshToken();
+    // Access token đã được request khác làm mới trong lúc request này chờ ⇒ chỉ cần retry.
+    final currentToken = await _tokenStorage.accessToken;
+    final sentHeader = options.headers[HttpHeaders.authorizationHeader];
+    if (currentToken != null && sentHeader != _bearer(currentToken)) {
+      return _retry(options, currentToken, handler, err);
+    }
+
+    final String? newToken;
+    try {
+      newToken = await _refreshToken();
+    } on DioException {
+      // Lỗi mạng / server lỗi khi refresh: giữ phiên, trả lỗi gốc để UI báo lỗi mạng.
+      return handler.next(err);
+    }
+
     if (newToken == null) {
       await _tokenStorage.clear();
       _sessionEvents.notifyExpired();
       return handler.next(err);
     }
 
+    return _retry(options, newToken, handler, err);
+  }
+
+  Future<void> _retry(
+    RequestOptions options,
+    String token,
+    ErrorInterceptorHandler handler,
+    DioException original,
+  ) async {
     try {
       options
-        ..headers[HttpHeaders.authorizationHeader] = 'Bearer $newToken'
+        ..headers[HttpHeaders.authorizationHeader] = _bearer(token)
         ..extra[_retriedKey] = true;
-      final response = await _dio.fetch<dynamic>(options);
-      handler.resolve(response);
+      handler.resolve(await _dio.fetch<dynamic>(options));
     } on DioException catch (e) {
       handler.next(e);
     }
   }
 
+  /// Trả về access token mới; `null` nếu server từ chối refresh token (phiên đã hết).
+  /// Ném [DioException] khi lỗi mạng / lỗi server khác.
   Future<String?> _refreshToken() async {
     final refreshToken = await _tokenStorage.refreshToken;
     if (refreshToken == null) return null;
+
     try {
       final response = await _refreshDio.post<Map<String, dynamic>>(
         ApiEndpoints.refresh,
@@ -78,11 +119,15 @@ class AuthInterceptor extends QueuedInterceptor {
       final accessToken = data['accessToken'] as String;
       await _tokenStorage.saveTokens(
         accessToken: accessToken,
-        refreshToken: data['refreshToken'] as String?,
+        refreshToken: data['refreshToken'] as String,
       );
       return accessToken;
-    } catch (_) {
-      return null;
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      if (status == HttpStatus.unauthorized || status == HttpStatus.badRequest) return null;
+      rethrow;
     }
   }
+
+  static String _bearer(String token) => 'Bearer $token';
 }

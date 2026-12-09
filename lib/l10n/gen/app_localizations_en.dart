@@ -18,7 +18,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Logout';
 
   @override
-  String get username => 'Username';
+  String get email => 'Email';
+
+  @override
+  String get invalidEmail => 'Invalid email address';
 
   @override
   String get password => 'Password';
@@ -61,6 +64,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnauthorized => 'Session expired, please login again';
+
+  @override
+  String get errorInvalidCredentials => 'Incorrect email or password';
+
+  @override
+  String get errorForbidden => 'You do not have permission to do this';
 
   @override
   String hello(String name) {

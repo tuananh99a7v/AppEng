@@ -16,11 +16,11 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(obscurePassword: !state.obscurePassword));
   }
 
-  Future<void> submit({required String username, required String password}) async {
+  Future<void> submit({required String email, required String password}) async {
     if (state.status == LoginStatus.loading) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
-    final result = await _login(LoginParams(username: username, password: password));
+    final result = await _login(LoginParams(email: email, password: password));
     result.fold(
       (failure) => emit(state.copyWith(status: LoginStatus.failure, failure: failure)),
       (user) => emit(state.copyWith(status: LoginStatus.success, user: user)),

@@ -45,6 +45,9 @@ Failure _mapDioException(DioException e) {
       if (statusCode == HttpStatus.unauthorized) {
         return UnauthorizedFailure(_extractMessage(e) ?? 'Unauthorized');
       }
+      if (statusCode == HttpStatus.forbidden) {
+        return ForbiddenFailure(_extractMessage(e) ?? 'Forbidden');
+      }
       return ServerFailure(_extractMessage(e) ?? 'Server error', statusCode: statusCode);
     case DioExceptionType.cancel:
       return const UnknownFailure('Request cancelled');
@@ -55,10 +58,23 @@ Failure _mapDioException(DioException e) {
   }
 }
 
+/// Đọc message lỗi từ response. Backend trả ProblemDetails (RFC 9110):
+/// `{ "title": ..., "detail": ..., "errors": { "Email": ["..."] } }`.
 String? _extractMessage(DioException e) {
   final data = e.response?.data;
   if (data is Map<String, dynamic>) {
-    return data['message'] as String? ?? data['error'] as String?;
+    final errors = data['errors'];
+    if (errors is Map<String, dynamic>) {
+      final messages = errors.values
+          .whereType<List<dynamic>>()
+          .expand((m) => m)
+          .whereType<String>();
+      if (messages.isNotEmpty) return messages.join('\n');
+    }
+    return data['detail'] as String? ??
+        data['title'] as String? ??
+        data['message'] as String? ??
+        data['error'] as String?;
   }
   return e.response?.statusMessage;
 }

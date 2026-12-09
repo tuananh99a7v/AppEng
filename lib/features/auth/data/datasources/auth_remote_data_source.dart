@@ -5,9 +5,12 @@ import '../../../../core/network/interceptors/auth_interceptor.dart';
 import '../models/user_model.dart';
 
 abstract interface class AuthRemoteDataSource {
-  Future<LoginResponseModel> login({required String username, required String password});
+  Future<AuthTokensModel> login({required String email, required String password});
 
   Future<UserModel> getMe();
+
+  /// Thu hồi phiên ứng với [refreshToken] ở server.
+  Future<void> logout({required String refreshToken});
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -16,18 +19,23 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio _dio;
 
   @override
-  Future<LoginResponseModel> login({required String username, required String password}) async {
+  Future<AuthTokensModel> login({required String email, required String password}) async {
     final response = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.login,
-      data: {'username': username, 'password': password},
+      data: {'email': email, 'password': password},
       options: Options(extra: {AuthInterceptor.skipAuthKey: true}),
     );
-    return LoginResponseModel.fromJson(response.data!);
+    return AuthTokensModel.fromJson(response.data!);
   }
 
   @override
   Future<UserModel> getMe() async {
     final response = await _dio.get<Map<String, dynamic>>(ApiEndpoints.me);
     return UserModel.fromJson(response.data!);
+  }
+
+  @override
+  Future<void> logout({required String refreshToken}) async {
+    await _dio.post<void>(ApiEndpoints.logout, data: {'refreshToken': refreshToken});
   }
 }

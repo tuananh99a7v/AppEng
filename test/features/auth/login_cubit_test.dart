@@ -12,8 +12,8 @@ class MockLoginUseCase extends Mock implements LoginUseCase {}
 void main() {
   late MockLoginUseCase login;
 
-  const user = User(id: 1, username: 'emilys', email: 'e@x.com', firstName: 'Emily', lastName: 'J');
-  const params = LoginParams(username: 'emilys', password: 'pass');
+  const user = User(id: 'u1', email: 'e@x.com', userName: 'e@x.com', roles: ['Learner']);
+  const params = LoginParams(email: 'e@x.com', password: 'pass');
 
   setUp(() => login = MockLoginUseCase());
 
@@ -22,7 +22,7 @@ void main() {
       'emits [loading, success] when login succeeds',
       setUp: () => when(() => login(params)).thenAnswer((_) async => const Ok(user)),
       build: () => LoginCubit(login),
-      act: (cubit) => cubit.submit(username: 'emilys', password: 'pass'),
+      act: (cubit) => cubit.submit(email: 'e@x.com', password: 'pass'),
       expect: () => const [
         LoginState(status: LoginStatus.loading),
         LoginState(status: LoginStatus.success, user: user),
@@ -35,7 +35,7 @@ void main() {
         () => login(params),
       ).thenAnswer((_) async => const Err(ServerFailure('Invalid credentials', statusCode: 400))),
       build: () => LoginCubit(login),
-      act: (cubit) => cubit.submit(username: 'emilys', password: 'pass'),
+      act: (cubit) => cubit.submit(email: 'e@x.com', password: 'pass'),
       expect: () => const [
         LoginState(status: LoginStatus.loading),
         LoginState(

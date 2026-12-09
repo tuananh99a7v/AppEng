@@ -28,6 +28,8 @@ extension FailureX on Failure {
     return switch (this) {
       NetworkFailure() => l10n.errorNetwork,
       UnauthorizedFailure() => l10n.errorUnauthorized,
+      InvalidCredentialsFailure() => l10n.errorInvalidCredentials,
+      ForbiddenFailure() => l10n.errorForbidden,
       ServerFailure(:final message) => message,
       CacheFailure() || UnknownFailure() => l10n.errorUnknown,
     };

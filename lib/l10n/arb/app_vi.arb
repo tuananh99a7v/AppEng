@@ -3,7 +3,8 @@
   "appTitle": "App Core",
   "login": "Đăng nhập",
   "logout": "Đăng xuất",
-  "username": "Tên đăng nhập",
+  "email": "Email",
+  "invalidEmail": "Email không hợp lệ",
   "password": "Mật khẩu",
   "fieldRequired": "Không được để trống",
   "home": "Trang chủ",
@@ -18,5 +19,7 @@
   "errorNetwork": "Không có kết nối mạng",
   "errorUnknown": "Đã có lỗi xảy ra",
   "errorUnauthorized": "Phiên đăng nhập hết hạn, vui lòng đăng nhập lại",
+  "errorInvalidCredentials": "Sai email hoặc mật khẩu",
+  "errorForbidden": "Bạn không có quyền thực hiện thao tác này",
   "hello": "Xin chào, {name}"
 }

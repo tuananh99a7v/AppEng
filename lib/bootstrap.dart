@@ -13,6 +13,11 @@ import 'core/utils/logger.dart';
 /// Điểm khởi động chung cho mọi flavor (theo pattern của very_good_core).
 Future<void> bootstrap(Env env) async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (env.baseUrl.isEmpty) {
+    throw StateError(
+      'Chưa cấu hình API cho flavor ${env.flavor.name}: build với --dart-define=API_BASE_URL=https://...',
+    );
+  }
   Env.current = env;
 
   FlutterError.onError = (details) {
