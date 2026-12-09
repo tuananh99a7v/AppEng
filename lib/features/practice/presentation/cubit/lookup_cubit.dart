@@ -27,13 +27,16 @@ class LookupCubit extends Cubit<LookupState> {
   LookupCubit(this._repository) : super(const LookupState());
 
   final PracticeRepository _repository;
+  int _latest = 0;
 
   Future<void> lookup(String term) async {
     final query = term.trim();
     if (query.isEmpty) return;
+    final request = ++_latest;
     emit(LookupState(status: LookupStatus.loading, term: query, result: state.result));
     final result = await _repository.lookup(query);
-    if (isClosed) return;
+    // Bỏ kết quả của lần tra cũ về muộn (ví dụ chạm liên tiếp nhiều từ đồng nghĩa).
+    if (isClosed || request != _latest) return;
     emit(
       result.fold(
         (f) => LookupState(status: LookupStatus.failure, term: query, failure: f),

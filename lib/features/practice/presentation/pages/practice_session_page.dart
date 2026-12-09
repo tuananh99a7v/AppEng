@@ -66,6 +66,11 @@ class _SessionViewState extends State<_SessionView> {
     context.read<PracticeSessionCubit>().next();
   }
 
+  void _skip() {
+    _controller.clear();
+    context.read<PracticeSessionCubit>().skip();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<PracticeSessionCubit, PracticeSessionState>(
@@ -107,6 +112,7 @@ class _SessionViewState extends State<_SessionView> {
               controller: _controller,
               onSubmit: _submit,
               onNext: _next,
+              onSkip: _skip,
             ),
           },
         );
@@ -121,12 +127,14 @@ class _ExerciseView extends StatelessWidget {
     required this.controller,
     required this.onSubmit,
     required this.onNext,
+    required this.onSkip,
   });
 
   final PracticeSessionState state;
   final TextEditingController controller;
   final VoidCallback onSubmit;
   final VoidCallback onNext;
+  final VoidCallback onSkip;
 
   @override
   Widget build(BuildContext context) {
@@ -178,10 +186,7 @@ class _ExerciseView extends StatelessWidget {
                   )
                 : Text(l10n.check),
           ),
-          TextButton(
-            onPressed: answering ? () => context.read<PracticeSessionCubit>().skip() : null,
-            child: Text(l10n.skip),
-          ),
+          TextButton(onPressed: answering ? onSkip : null, child: Text(l10n.skip)),
         ] else
           FilledButton(onPressed: onNext, child: Text(isLast ? l10n.seeResults : l10n.next)),
       ],

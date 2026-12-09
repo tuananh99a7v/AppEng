@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../domain/practice.dart';
 import '../cubit/grammar_cubit.dart';
 import '../widgets/grammar_widgets.dart';
 
@@ -31,6 +32,19 @@ class _GrammarViewState extends State<_GrammarView> {
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  /// Vị trí lỗi tính trên văn bản đã kiểm tra. Nếu người dùng đã sửa ô nhập sau đó thì kiểm tra lại
+  /// văn bản hiện tại thay vì áp gợi ý (tránh ghi đè phần vừa gõ).
+  Future<void> _apply(GrammarIssue issue, String replacement) async {
+    final cubit = context.read<GrammarCubit>();
+    if (_controller.text != cubit.state.text) {
+      await cubit.check(_controller.text);
+      return;
+    }
+    final text = await cubit.apply(issue, replacement);
+    if (!mounted) return;
+    _controller.text = text;
   }
 
   void _check() {
@@ -101,10 +115,7 @@ class _GrammarViewState extends State<_GrammarView> {
                       key: ValueKey('${state.text.hashCode}-${issue.offset}-${issue.message}'),
                       issue: issue,
                       text: state.text,
-                      onApply: (replacement) async {
-                        final text = await context.read<GrammarCubit>().apply(issue, replacement);
-                        _controller.text = text;
-                      },
+                      onApply: (replacement) => _apply(issue, replacement),
                     ),
                 ],
               ],

@@ -95,6 +95,10 @@ class _LookupViewState extends State<_LookupView> {
                 LookupStatus.success => _LookupResult(
                   result: state.result!,
                   onSave: () => _save(state.result!),
+                  onLookup: (term) {
+                    _controller.text = term;
+                    _search(term);
+                  },
                 ),
               },
             ),
@@ -106,10 +110,11 @@ class _LookupViewState extends State<_LookupView> {
 }
 
 class _LookupResult extends StatelessWidget {
-  const _LookupResult({required this.result, required this.onSave});
+  const _LookupResult({required this.result, required this.onSave, required this.onLookup});
 
   final WordLookup result;
   final VoidCallback onSave;
+  final ValueChanged<String> onLookup;
 
   @override
   Widget build(BuildContext context) {
@@ -236,7 +241,7 @@ class _LookupResult extends StatelessWidget {
             runSpacing: AppSpacing.xs,
             children: [
               for (final s in result.synonyms)
-                ActionChip(label: Text(s), onPressed: () => context.read<LookupCubit>().lookup(s)),
+                ActionChip(label: Text(s), onPressed: () => onLookup(s)),
             ],
           ),
         ],
