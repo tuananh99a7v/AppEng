@@ -7,4 +7,17 @@ abstract final class ApiEndpoints {
   static const logout = '/api/Auth/logout';
   static const logoutAll = '/api/Auth/logout-all';
   static const me = '/api/Auth/me';
+
+  // Từ vựng
+  static const words = '/api/Words';
+  static String word(String id) => '/api/Words/$id';
+  static String resetWord(String id) => '/api/Words/$id/reset';
+  static const tags = '/api/Tags';
+
+  // Ôn tập & tiến độ
+  static const reviewQueue = '/api/Reviews/queue';
+  static const reviews = '/api/Reviews';
+  static const statsSummary = '/api/Stats/summary';
+  static const statsDaily = '/api/Stats/daily';
+  static const settings = '/api/Settings';
 }

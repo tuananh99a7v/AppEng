@@ -13,9 +13,4 @@ abstract final class Permissions {
   static const vocabularyCreate = 'Vocabulary.Create';
   static const vocabularyUpdate = 'Vocabulary.Update';
   static const vocabularyDelete = 'Vocabulary.Delete';
-
-  static const lessonsView = 'Lessons.View';
-  static const lessonsCreate = 'Lessons.Create';
-  static const lessonsUpdate = 'Lessons.Update';
-  static const lessonsDelete = 'Lessons.Delete';
 }

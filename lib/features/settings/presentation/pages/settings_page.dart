@@ -1,10 +1,109 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_ext.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
+import '../cubit/learning_settings_cubit.dart';
 import '../cubit/settings_cubit.dart';
+
+/// Số từ mới mỗi ngày, giới hạn lượt ôn, giờ bắt đầu ngày học (lưu trên server).
+class _LearningSettingsSection extends StatelessWidget {
+  const _LearningSettingsSection();
+
+  static const _newPerDay = [0, 5, 10, 15, 20, 30, 50];
+  static const _maxReviews = [50, 100, 200, 300, 500, 1000];
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return BlocConsumer<LearningSettingsCubit, LearningSettingsState>(
+      listener: (context, state) {
+        if (state is LearningSettingsLoaded && state.failure != null) {
+          context.showSnackBar(state.failure!.localizedMessage(context), isError: true);
+        }
+      },
+      builder: (context, state) {
+        final cubit = context.read<LearningSettingsCubit>();
+        return switch (state) {
+          LearningSettingsLoading() => const Padding(
+            padding: EdgeInsets.all(AppSpacing.md),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+          LearningSettingsError(:final failure) => ListTile(
+            title: Text(failure.localizedMessage(context)),
+            trailing: TextButton(onPressed: cubit.load, child: Text(l10n.retry)),
+          ),
+          LearningSettingsLoaded(:final settings) => Column(
+            children: [
+              _NumberTile(
+                title: l10n.newCardsPerDay,
+                value: settings.newCardsPerDay,
+                options: _withCurrent(_newPerDay, settings.newCardsPerDay),
+                onChanged: (v) => cubit.update((s) => s.copyWith(newCardsPerDay: v)),
+              ),
+              _NumberTile(
+                title: l10n.maxReviewsPerDay,
+                value: settings.maxReviewsPerDay,
+                options: _withCurrent(_maxReviews, settings.maxReviewsPerDay),
+                onChanged: (v) => cubit.update((s) => s.copyWith(maxReviewsPerDay: v)),
+              ),
+              _NumberTile(
+                title: l10n.dayStartHour,
+                subtitle: l10n.dayStartHourHint,
+                value: settings.dayStartHour,
+                options: List.generate(24, (i) => i),
+                format: (h) => '${h.toString().padLeft(2, '0')}:00',
+                onChanged: (v) => cubit.update((s) => s.copyWith(dayStartHour: v)),
+              ),
+            ],
+          ),
+        };
+      },
+    );
+  }
+
+  static List<int> _withCurrent(List<int> options, int current) =>
+      options.contains(current) ? options : ([...options, current]..sort());
+}
+
+class _NumberTile extends StatelessWidget {
+  const _NumberTile({
+    required this.title,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+    this.subtitle,
+    this.format,
+  });
+
+  final String title;
+  final String? subtitle;
+  final int value;
+  final List<int> options;
+  final ValueChanged<int> onChanged;
+  final String Function(int)? format;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: subtitle == null ? null : Text(subtitle!),
+      trailing: DropdownButton<int>(
+        value: value,
+        underline: const SizedBox.shrink(),
+        items: [
+          for (final o in options) DropdownMenuItem(value: o, child: Text(format?.call(o) ?? '$o')),
+        ],
+        onChanged: (v) {
+          if (v != null && v != value) onChanged(v);
+        },
+      ),
+    );
+  }
+}
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -33,6 +132,12 @@ class SettingsPage extends StatelessWidget {
                 isThreeLine: user.roles.isNotEmpty,
               ),
             ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(l10n.learning, style: context.textTheme.titleMedium),
+          BlocProvider(
+            create: (_) => getIt<LearningSettingsCubit>()..load(),
+            child: const _LearningSettingsSection(),
+          ),
           const SizedBox(height: AppSpacing.lg),
           Text(l10n.theme, style: context.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/env.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_ext.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/auth_bloc.dart';
 import '../cubit/login_cubit.dart';
@@ -138,6 +140,11 @@ class _LoginViewState extends State<_LoginView> {
                               )
                             : Text(l10n.login),
                       ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    TextButton(
+                      onPressed: () => context.go(AppRoutes.register),
+                      child: Text(l10n.noAccount),
                     ),
                   ],
                 ),

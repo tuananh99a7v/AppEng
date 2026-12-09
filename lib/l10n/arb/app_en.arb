@@ -24,7 +24,194 @@
   "hello": "Hello, {name}",
   "@hello": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "words": "Words",
+  "stats": "Stats",
+  "all": "All",
+  "tags": "Tags",
+  "allTags": "All tags",
+  "addWord": "Add word",
+  "editWord": "Edit word",
+  "term": "Word (English)",
+  "meaning": "Vietnamese meaning",
+  "ipa": "IPA",
+  "partOfSpeech": "Part of speech",
+  "notSpecified": "Not specified",
+  "examples": "Example sentences",
+  "exampleSentence": "Example (English)",
+  "exampleTranslation": "Translation",
+  "addExample": "Add example",
+  "note": "Note",
+  "addTagHint": "Type a tag and press Enter",
+  "pronounce": "Pronounce",
+  "save": "Save",
+  "delete": "Delete",
+  "cancel": "Cancel",
+  "deleteWordConfirm": "Delete \"{term}\"? Its review history will be deleted too.",
+  "@deleteWordConfirm": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "resetProgress": "Learn again from scratch",
+  "wordSaved": "Saved",
+  "wordDeleted": "Deleted",
+  "nextReviewOn": "Next review: {date}",
+  "@nextReviewOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "searchWords": "Search words or meanings",
+  "statusNew": "New",
+  "statusLearning": "Learning",
+  "statusReview": "Reviewing",
+  "statusMature": "Mastered",
+  "noWords": "No words yet. Tap + to add your first word.",
+  "noResults": "No matching words.",
+  "modeFlashcard": "Flashcards",
+  "modeChoice": "Multiple choice",
+  "modeTyping": "Type the word",
+  "modeDictation": "Dictation",
+  "showAnswer": "Show answer",
+  "rateAgain": "Again",
+  "rateHard": "Hard",
+  "rateGood": "Good",
+  "rateEasy": "Easy",
+  "continueLabel": "Continue",
+  "chooseMeaning": "Choose the right meaning",
+  "typeTheWord": "Type the English word for",
+  "listenAndType": "Listen and type the word",
+  "listenSlowly": "Listen slowly",
+  "yourAnswer": "Your answer",
+  "check": "Check",
+  "answerCorrect": "Correct!",
+  "answerAlmost": "Almost — check the spelling",
+  "answerWrong": "Not quite",
+  "sessionProgress": "{done} done · {left} left",
+  "@sessionProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "unsavedReviews": "{count} results not saved yet (offline)",
+  "@unsavedReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDone": "Session complete",
+  "allDoneToday": "All done for today!",
+  "reviewedCards": "Reviewed {count} cards",
+  "@reviewedCards": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accuracy": "Accuracy {percent}%",
+  "@accuracy": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "backHome": "Back",
+  "intervalMinutes": "{n} min",
+  "@intervalMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalHours": "{n} h",
+  "@intervalHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalDays": "{n} d",
+  "@intervalDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalMonths": "{n} mo",
+  "@intervalMonths": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "intervalYears": "{n} y",
+  "@intervalYears": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Today",
+  "dueToday": "To review",
+  "newToday": "New words",
+  "reviewedToday": "Reviewed",
+  "startReview": "Start review",
+  "noWordsYet": "Add some words to start learning.",
+  "streakDays": "{count}-day streak",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "studiedTodayKeepGoing": "You studied today — keep it up!",
+  "notStudiedToday": "Review today to keep your streak",
+  "longestStreak": "Best",
+  "totalWords": "Total",
+  "reviewsPerDay": "Reviews per day (30 days)",
+  "wordsAddedPerDay": "Words added per day",
+  "totalLabel": "Total {count}",
+  "@totalLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learning": "Learning",
+  "newCardsPerDay": "New words per day",
+  "maxReviewsPerDay": "Max reviews per day",
+  "dayStartHour": "New day starts at",
+  "dayStartHourHint": "Reviews before this hour count for the previous day",
+  "register": "Sign up",
+  "noAccount": "No account? Sign up",
+  "haveAccount": "Already have an account? Log in",
+  "confirmPassword": "Confirm password",
+  "passwordMismatch": "Passwords do not match",
+  "passwordTooShort": "At least 8 characters",
+  "inviteCode": "Invite code"
 }

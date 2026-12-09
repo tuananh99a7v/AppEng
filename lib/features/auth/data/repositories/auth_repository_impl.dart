@@ -37,6 +37,26 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Result<User>> register({
+    required String email,
+    required String password,
+    String? inviteCode,
+  }) {
+    return guard(() async {
+      final tokens = await _remote.register(
+        email: email,
+        password: password,
+        inviteCode: inviteCode,
+      );
+      await _tokenStorage.saveTokens(
+        accessToken: tokens.accessToken,
+        refreshToken: tokens.refreshToken,
+      );
+      return (await _remote.getMe()).toEntity();
+    });
+  }
+
+  @override
   Future<Result<User>> getCurrentUser() {
     return guard(() async {
       if (await _tokenStorage.accessToken == null) {

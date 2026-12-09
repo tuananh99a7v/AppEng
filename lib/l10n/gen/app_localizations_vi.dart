@@ -75,4 +75,303 @@ class AppLocalizationsVi extends AppLocalizations {
   String hello(String name) {
     return 'Xin chào, $name';
   }
+
+  @override
+  String get words => 'Từ vựng';
+
+  @override
+  String get stats => 'Thống kê';
+
+  @override
+  String get all => 'Tất cả';
+
+  @override
+  String get tags => 'Tag';
+
+  @override
+  String get allTags => 'Tất cả tag';
+
+  @override
+  String get addWord => 'Thêm từ';
+
+  @override
+  String get editWord => 'Sửa từ';
+
+  @override
+  String get term => 'Từ (tiếng Anh)';
+
+  @override
+  String get meaning => 'Nghĩa tiếng Việt';
+
+  @override
+  String get ipa => 'Phiên âm (IPA)';
+
+  @override
+  String get partOfSpeech => 'Loại từ';
+
+  @override
+  String get notSpecified => 'Không rõ';
+
+  @override
+  String get examples => 'Câu ví dụ';
+
+  @override
+  String get exampleSentence => 'Câu ví dụ (tiếng Anh)';
+
+  @override
+  String get exampleTranslation => 'Dịch nghĩa';
+
+  @override
+  String get addExample => 'Thêm câu ví dụ';
+
+  @override
+  String get note => 'Ghi chú';
+
+  @override
+  String get addTagHint => 'Gõ tag rồi nhấn Enter';
+
+  @override
+  String get pronounce => 'Phát âm';
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get delete => 'Xoá';
+
+  @override
+  String get cancel => 'Huỷ';
+
+  @override
+  String deleteWordConfirm(String term) {
+    return 'Xoá từ \"$term\"? Lịch sử ôn của từ này cũng bị xoá.';
+  }
+
+  @override
+  String get resetProgress => 'Học lại từ đầu';
+
+  @override
+  String get wordSaved => 'Đã lưu';
+
+  @override
+  String get wordDeleted => 'Đã xoá';
+
+  @override
+  String nextReviewOn(String date) {
+    return 'Ôn lần tới: $date';
+  }
+
+  @override
+  String get searchWords => 'Tìm từ hoặc nghĩa (không cần dấu)';
+
+  @override
+  String get statusNew => 'Mới';
+
+  @override
+  String get statusLearning => 'Đang học';
+
+  @override
+  String get statusReview => 'Đang ôn';
+
+  @override
+  String get statusMature => 'Đã thuộc';
+
+  @override
+  String get noWords => 'Chưa có từ nào. Nhấn + để thêm từ đầu tiên.';
+
+  @override
+  String get noResults => 'Không tìm thấy từ phù hợp.';
+
+  @override
+  String get modeFlashcard => 'Lật thẻ';
+
+  @override
+  String get modeChoice => 'Trắc nghiệm';
+
+  @override
+  String get modeTyping => 'Gõ lại từ';
+
+  @override
+  String get modeDictation => 'Nghe rồi viết';
+
+  @override
+  String get showAnswer => 'Hiện đáp án';
+
+  @override
+  String get rateAgain => 'Quên';
+
+  @override
+  String get rateHard => 'Khó';
+
+  @override
+  String get rateGood => 'Được';
+
+  @override
+  String get rateEasy => 'Dễ';
+
+  @override
+  String get continueLabel => 'Tiếp tục';
+
+  @override
+  String get chooseMeaning => 'Chọn nghĩa đúng';
+
+  @override
+  String get typeTheWord => 'Gõ từ tiếng Anh có nghĩa';
+
+  @override
+  String get listenAndType => 'Nghe rồi gõ lại từ';
+
+  @override
+  String get listenSlowly => 'Nghe chậm';
+
+  @override
+  String get yourAnswer => 'Câu trả lời của bạn';
+
+  @override
+  String get check => 'Kiểm tra';
+
+  @override
+  String get answerCorrect => 'Chính xác!';
+
+  @override
+  String get answerAlmost => 'Gần đúng — xem lại chính tả';
+
+  @override
+  String get answerWrong => 'Chưa đúng';
+
+  @override
+  String sessionProgress(int done, int left) {
+    return 'Đã ôn $done · Còn $left';
+  }
+
+  @override
+  String unsavedReviews(int count) {
+    return '$count kết quả chưa lưu được (mất mạng)';
+  }
+
+  @override
+  String get sessionDone => 'Hoàn thành phiên ôn';
+
+  @override
+  String get allDoneToday => 'Hôm nay bạn đã ôn xong!';
+
+  @override
+  String reviewedCards(int count) {
+    return 'Đã ôn $count thẻ';
+  }
+
+  @override
+  String accuracy(int percent) {
+    return 'Tỉ lệ nhớ $percent%';
+  }
+
+  @override
+  String get backHome => 'Quay lại';
+
+  @override
+  String intervalMinutes(int n) {
+    return '$n phút';
+  }
+
+  @override
+  String intervalHours(int n) {
+    return '$n giờ';
+  }
+
+  @override
+  String intervalDays(int n) {
+    return '$n ngày';
+  }
+
+  @override
+  String intervalMonths(String n) {
+    return '$n tháng';
+  }
+
+  @override
+  String intervalYears(String n) {
+    return '$n năm';
+  }
+
+  @override
+  String get today => 'Hôm nay';
+
+  @override
+  String get dueToday => 'Cần ôn';
+
+  @override
+  String get newToday => 'Từ mới';
+
+  @override
+  String get reviewedToday => 'Đã ôn';
+
+  @override
+  String get startReview => 'Bắt đầu ôn';
+
+  @override
+  String get noWordsYet => 'Thêm vài từ để bắt đầu học nhé.';
+
+  @override
+  String streakDays(int count) {
+    return '$count ngày liên tiếp';
+  }
+
+  @override
+  String get studiedTodayKeepGoing => 'Hôm nay bạn đã học — tiếp tục nhé!';
+
+  @override
+  String get notStudiedToday => 'Ôn hôm nay để giữ chuỗi ngày học';
+
+  @override
+  String get longestStreak => 'Kỷ lục';
+
+  @override
+  String get totalWords => 'Tổng số từ';
+
+  @override
+  String get reviewsPerDay => 'Lượt ôn mỗi ngày (30 ngày)';
+
+  @override
+  String get wordsAddedPerDay => 'Từ mới thêm mỗi ngày';
+
+  @override
+  String totalLabel(int count) {
+    return 'Tổng $count';
+  }
+
+  @override
+  String get learning => 'Học tập';
+
+  @override
+  String get newCardsPerDay => 'Từ mới mỗi ngày';
+
+  @override
+  String get maxReviewsPerDay => 'Lượt ôn tối đa mỗi ngày';
+
+  @override
+  String get dayStartHour => 'Ngày học bắt đầu lúc';
+
+  @override
+  String get dayStartHourHint => 'Ôn trước giờ này vẫn tính cho hôm trước';
+
+  @override
+  String get register => 'Đăng ký';
+
+  @override
+  String get noAccount => 'Chưa có tài khoản? Đăng ký';
+
+  @override
+  String get haveAccount => 'Đã có tài khoản? Đăng nhập';
+
+  @override
+  String get confirmPassword => 'Nhập lại mật khẩu';
+
+  @override
+  String get passwordMismatch => 'Mật khẩu không khớp';
+
+  @override
+  String get passwordTooShort => 'Tối thiểu 8 ký tự';
+
+  @override
+  String get inviteCode => 'Mã mời';
 }

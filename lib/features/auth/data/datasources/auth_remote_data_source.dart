@@ -7,6 +7,12 @@ import '../models/user_model.dart';
 abstract interface class AuthRemoteDataSource {
   Future<AuthTokensModel> login({required String email, required String password});
 
+  Future<AuthTokensModel> register({
+    required String email,
+    required String password,
+    String? inviteCode,
+  });
+
   Future<UserModel> getMe();
 
   /// Thu hồi phiên ứng với [refreshToken] ở server.
@@ -23,6 +29,20 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final response = await _dio.post<Map<String, dynamic>>(
       ApiEndpoints.login,
       data: {'email': email, 'password': password},
+      options: Options(extra: {AuthInterceptor.skipAuthKey: true}),
+    );
+    return AuthTokensModel.fromJson(response.data!);
+  }
+
+  @override
+  Future<AuthTokensModel> register({
+    required String email,
+    required String password,
+    String? inviteCode,
+  }) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      ApiEndpoints.register,
+      data: {'email': email, 'password': password, 'inviteCode': inviteCode},
       options: Options(extra: {AuthInterceptor.skipAuthKey: true}),
     );
     return AuthTokensModel.fromJson(response.data!);
