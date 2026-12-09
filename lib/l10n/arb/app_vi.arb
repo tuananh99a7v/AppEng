@@ -1,0 +1,22 @@
+{
+  "@@locale": "vi",
+  "appTitle": "App Core",
+  "login": "Đăng nhập",
+  "logout": "Đăng xuất",
+  "username": "Tên đăng nhập",
+  "password": "Mật khẩu",
+  "fieldRequired": "Không được để trống",
+  "home": "Trang chủ",
+  "settings": "Cài đặt",
+  "theme": "Giao diện",
+  "themeSystem": "Theo hệ thống",
+  "themeLight": "Sáng",
+  "themeDark": "Tối",
+  "language": "Ngôn ngữ",
+  "retry": "Thử lại",
+  "empty": "Không có dữ liệu",
+  "errorNetwork": "Không có kết nối mạng",
+  "errorUnknown": "Đã có lỗi xảy ra",
+  "errorUnauthorized": "Phiên đăng nhập hết hạn, vui lòng đăng nhập lại",
+  "hello": "Xin chào, {name}"
+}

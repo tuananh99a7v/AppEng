@@ -1,0 +1,47 @@
+name: app_core
+description: "Flutter core project - Clean Architecture + BLoC."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  bloc: ^9.2.2
+  flutter_bloc: ^9.1.2
+  bloc_concurrency: ^0.3.1
+  equatable: ^3.0.0
+
+  # Networking
+  dio: ^5.11.1
+  pretty_dio_logger: ^1.4.0
+
+  # DI & routing
+  get_it: ^9.3.0
+  go_router: ^17.5.0
+
+  # Storage
+  shared_preferences: ^2.5.5
+  flutter_secure_storage: ^11.2.0
+
+  # Utils
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  bloc_test: ^10.0.1
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+  generate: true

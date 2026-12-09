@@ -1,0 +1,27 @@
+{
+  "@@locale": "en",
+  "appTitle": "App Core",
+  "login": "Login",
+  "logout": "Logout",
+  "username": "Username",
+  "password": "Password",
+  "fieldRequired": "This field is required",
+  "home": "Home",
+  "settings": "Settings",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "retry": "Retry",
+  "empty": "No data",
+  "errorNetwork": "No internet connection",
+  "errorUnknown": "Something went wrong",
+  "errorUnauthorized": "Session expired, please login again",
+  "hello": "Hello, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
+}
