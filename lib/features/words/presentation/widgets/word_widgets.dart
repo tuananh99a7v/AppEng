@@ -18,9 +18,9 @@ extension LearningStatusL10n on LearningStatus {
     final colors = context.colors;
     return switch (this) {
       LearningStatus.newWord => colors.outline,
-      LearningStatus.learning => Colors.orange.shade700,
+      LearningStatus.learning => context.semantic.warning,
       LearningStatus.review => colors.primary,
-      LearningStatus.mature => Colors.green.shade700,
+      LearningStatus.mature => context.semantic.success,
     };
   }
 }

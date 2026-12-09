@@ -53,7 +53,7 @@ class StatsPage extends StatelessWidget {
                     title: context.l10n.wordsAddedPerDay,
                     values: state.daily.map((d) => d.wordsAdded).toList(),
                     dates: state.daily.map((d) => d.date).toList(),
-                    color: Colors.green.shade600,
+                    color: context.semantic.success,
                   ),
                 ],
               ),
@@ -83,7 +83,7 @@ class StreakCard extends StatelessWidget {
             Icon(
               Icons.local_fire_department,
               size: 48,
-              color: active ? Colors.deepOrange : context.colors.outline,
+              color: active ? context.semantic.streak : context.colors.outline,
             ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
@@ -121,9 +121,9 @@ class _WordCounts extends StatelessWidget {
     final l10n = context.l10n;
     final items = [
       (l10n.totalWords, summary.totalWords, context.colors.onSurface),
-      (l10n.statusMature, summary.matureWords, Colors.green.shade700),
+      (l10n.statusMature, summary.matureWords, context.semantic.success),
       (l10n.statusReview, summary.reviewWords, context.colors.primary),
-      (l10n.statusLearning, summary.learningWords, Colors.orange.shade700),
+      (l10n.statusLearning, summary.learningWords, context.semantic.warning),
       (l10n.statusNew, summary.newWords, context.colors.outline),
     ];
     return Wrap(

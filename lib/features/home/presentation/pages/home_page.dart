@@ -117,7 +117,7 @@ class _TodayCard extends StatelessWidget {
                 _Counter(
                   label: l10n.newToday,
                   value: summary.newAvailableToday,
-                  color: Colors.green.shade700,
+                  color: context.semantic.success,
                 ),
                 _Counter(
                   label: l10n.reviewedToday,

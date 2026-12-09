@@ -142,10 +142,23 @@ class SettingsPage extends StatelessWidget {
           Text(l10n.theme, style: context.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),
           SegmentedButton<ThemeMode>(
+            showSelectedIcon: false,
             segments: [
-              ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
-              ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),
-              ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
+              ButtonSegment(
+                value: ThemeMode.system,
+                icon: const Icon(Icons.brightness_auto),
+                label: Text(l10n.themeSystem),
+              ),
+              ButtonSegment(
+                value: ThemeMode.light,
+                icon: const Icon(Icons.light_mode),
+                label: Text(l10n.themeLight),
+              ),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                icon: const Icon(Icons.dark_mode),
+                label: Text(l10n.themeDark),
+              ),
             ],
             selected: {settings.themeMode},
             onSelectionChanged: (s) => context.read<SettingsCubit>().changeTheme(s.first),

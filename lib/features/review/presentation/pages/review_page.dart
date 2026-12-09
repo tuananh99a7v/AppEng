@@ -338,7 +338,7 @@ class _ChoiceButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = switch (state) {
-      true => Colors.green.shade700,
+      true => context.semantic.success,
       false => context.colors.error,
       null => context.colors.outline,
     };
@@ -479,8 +479,8 @@ class _TypedResult extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final (text, color, icon) = switch (match) {
-      AnswerMatch.exact => (l10n.answerCorrect, Colors.green.shade700, Icons.check_circle),
-      AnswerMatch.typo => (l10n.answerAlmost, Colors.orange.shade700, Icons.info),
+      AnswerMatch.exact => (l10n.answerCorrect, context.semantic.success, Icons.check_circle),
+      AnswerMatch.typo => (l10n.answerAlmost, context.semantic.warning, Icons.info),
       AnswerMatch.wrong => (l10n.answerWrong, context.colors.error, Icons.cancel),
     };
     return Column(

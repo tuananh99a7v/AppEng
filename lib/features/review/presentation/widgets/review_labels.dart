@@ -35,8 +35,8 @@ extension ReviewRatingL10n on ReviewRating {
 
   Color color(BuildContext context) => switch (this) {
     ReviewRating.again => context.colors.error,
-    ReviewRating.hard => Colors.orange.shade700,
-    ReviewRating.good => Colors.green.shade700,
+    ReviewRating.hard => context.semantic.warning,
+    ReviewRating.good => context.semantic.success,
     ReviewRating.easy => context.colors.primary,
   };
 }
