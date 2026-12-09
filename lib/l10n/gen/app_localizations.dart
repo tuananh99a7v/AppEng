@@ -770,6 +770,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invite code'**
   String get inviteCode;
+
+  /// No description provided for @practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get practice;
+
+  /// No description provided for @toolsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get toolsSection;
+
+  /// No description provided for @exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get exercises;
+
+  /// No description provided for @lookupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictionary'**
+  String get lookupTitle;
+
+  /// No description provided for @lookupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning, IPA, examples — save in one tap'**
+  String get lookupDesc;
+
+  /// No description provided for @lookupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an English word or phrase'**
+  String get lookupHint;
+
+  /// No description provided for @lookupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found in the dictionary — the meaning below is a machine translation.'**
+  String get lookupNotFound;
+
+  /// No description provided for @lookupNoTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnamese meaning is unavailable right now.'**
+  String get lookupNoTranslation;
+
+  /// No description provided for @suggestedMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested meaning'**
+  String get suggestedMeaning;
+
+  /// No description provided for @definitions.
+  ///
+  /// In en, this message translates to:
+  /// **'Definitions'**
+  String get definitions;
+
+  /// No description provided for @synonyms.
+  ///
+  /// In en, this message translates to:
+  /// **'Synonyms'**
+  String get synonyms;
+
+  /// No description provided for @saveToWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my words'**
+  String get saveToWords;
+
+  /// No description provided for @alreadyInWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your words'**
+  String get alreadyInWords;
+
+  /// No description provided for @openWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openWord;
+
+  /// No description provided for @autofill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill from dictionary'**
+  String get autofill;
+
+  /// No description provided for @autofillDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled from the dictionary — please review before saving'**
+  String get autofillDone;
+
+  /// No description provided for @grammarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar check'**
+  String get grammarTitle;
+
+  /// No description provided for @grammarDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Find mistakes and get suggestions'**
+  String get grammarDesc;
+
+  /// No description provided for @grammarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type an English sentence or paragraph'**
+  String get grammarHint;
+
+  /// No description provided for @noIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'No issues found'**
+  String get noIssues;
+
+  /// No description provided for @issuesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} issue(s) found'**
+  String issuesFound(int count);
+
+  /// No description provided for @issueGrammar.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar'**
+  String get issueGrammar;
+
+  /// No description provided for @issueSpelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Spelling'**
+  String get issueSpelling;
+
+  /// No description provided for @issuePunctuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Punctuation'**
+  String get issuePunctuation;
+
+  /// No description provided for @issueStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get issueStyle;
+
+  /// No description provided for @tapToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a suggestion to apply it'**
+  String get tapToApply;
+
+  /// No description provided for @translateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get translateMessage;
+
+  /// No description provided for @exerciseCloze.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the blank'**
+  String get exerciseCloze;
+
+  /// No description provided for @exerciseClozeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your example sentences'**
+  String get exerciseClozeDesc;
+
+  /// No description provided for @exerciseSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a sentence'**
+  String get exerciseSentence;
+
+  /// No description provided for @exerciseSentenceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a word in your own sentence, grammar-checked'**
+  String get exerciseSentenceDesc;
+
+  /// No description provided for @exerciseTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate VI → EN'**
+  String get exerciseTranslation;
+
+  /// No description provided for @exerciseTranslationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate Vietnamese sentences, compared with the original'**
+  String get exerciseTranslationDesc;
+
+  /// No description provided for @practiceEmptyCloze.
+  ///
+  /// In en, this message translates to:
+  /// **'No example sentence contains its word yet. Add examples to your words to get fill-in-the-blank exercises.'**
+  String get practiceEmptyCloze;
+
+  /// No description provided for @practiceEmptySentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Your word list is empty. Add some words to practise.'**
+  String get practiceEmptySentence;
+
+  /// No description provided for @practiceEmptyTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'No example sentences (3+ words) to translate yet. Add examples to your words.'**
+  String get practiceEmptyTranslation;
+
+  /// No description provided for @typeMissingWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the missing word'**
+  String get typeMissingWord;
+
+  /// No description provided for @writeSentenceWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an English sentence using “{term}”'**
+  String writeSentenceWith(String term);
+
+  /// No description provided for @translateToEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate into English'**
+  String get translateToEnglish;
+
+  /// No description provided for @hintMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint: {meaning}'**
+  String hintMeaning(String meaning);
+
+  /// No description provided for @useWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to use: {term}'**
+  String useWordHint(String term);
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @seeResults.
+  ///
+  /// In en, this message translates to:
+  /// **'See results'**
+  String get seeResults;
+
+  /// No description provided for @scorePoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} points'**
+  String scorePoints(int score);
+
+  /// No description provided for @missingWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sentence doesn\'t use “{term}”'**
+  String missingWord(String term);
+
+  /// No description provided for @usedForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Used: {form}'**
+  String usedForm(String form);
+
+  /// No description provided for @correctAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get correctAnswer;
+
+  /// No description provided for @originalSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Original sentence'**
+  String get originalSentence;
+
+  /// No description provided for @exampleFromWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Example from your words'**
+  String get exampleFromWords;
+
+  /// No description provided for @grammarNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar couldn\'t be checked right now.'**
+  String get grammarNotChecked;
+
+  /// No description provided for @similarityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scored by word overlap with the original — a correct paraphrase may score lower.'**
+  String get similarityNote;
+
+  /// No description provided for @averageScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Average score: {score}'**
+  String averageScore(int score);
+
+  /// No description provided for @exercisesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} exercises'**
+  String exercisesCount(int count);
+
+  /// No description provided for @newRound.
+  ///
+  /// In en, this message translates to:
+  /// **'New round'**
+  String get newRound;
+
+  /// No description provided for @errorTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests — please try again in a minute.'**
+  String get errorTooManyRequests;
+
+  /// No description provided for @practiceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Round complete!'**
+  String get practiceDone;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @grammarLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic checking can miss mistakes — especially subject–verb agreement with nouns and missing articles (a/an/the).'**
+  String get grammarLimitNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

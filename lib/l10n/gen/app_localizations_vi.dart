@@ -374,4 +374,203 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get inviteCode => 'Mã mời';
+
+  @override
+  String get practice => 'Luyện tập';
+
+  @override
+  String get toolsSection => 'Công cụ';
+
+  @override
+  String get exercises => 'Bài tập';
+
+  @override
+  String get lookupTitle => 'Tra từ';
+
+  @override
+  String get lookupDesc => 'Nghĩa, phiên âm, ví dụ — lưu nhanh vào kho';
+
+  @override
+  String get lookupHint => 'Nhập từ hoặc cụm từ tiếng Anh';
+
+  @override
+  String get lookupNotFound => 'Không có trong từ điển — nghĩa bên dưới là dịch máy.';
+
+  @override
+  String get lookupNoTranslation => 'Tạm thời chưa dịch được nghĩa tiếng Việt.';
+
+  @override
+  String get suggestedMeaning => 'Nghĩa gợi ý';
+
+  @override
+  String get definitions => 'Định nghĩa';
+
+  @override
+  String get synonyms => 'Từ đồng nghĩa';
+
+  @override
+  String get saveToWords => 'Lưu vào kho từ';
+
+  @override
+  String get alreadyInWords => 'Đã có trong kho từ';
+
+  @override
+  String get openWord => 'Mở';
+
+  @override
+  String get autofill => 'Tự điền từ từ điển';
+
+  @override
+  String get autofillDone => 'Đã điền từ từ điển — xem lại trước khi lưu';
+
+  @override
+  String get grammarTitle => 'Kiểm tra ngữ pháp';
+
+  @override
+  String get grammarDesc => 'Tìm lỗi và gợi ý cách sửa';
+
+  @override
+  String get grammarHint => 'Nhập câu hoặc đoạn văn tiếng Anh';
+
+  @override
+  String get noIssues => 'Không phát hiện lỗi nào';
+
+  @override
+  String issuesFound(int count) {
+    return 'Phát hiện $count lỗi';
+  }
+
+  @override
+  String get issueGrammar => 'Ngữ pháp';
+
+  @override
+  String get issueSpelling => 'Chính tả';
+
+  @override
+  String get issuePunctuation => 'Dấu câu';
+
+  @override
+  String get issueStyle => 'Văn phong';
+
+  @override
+  String get tapToApply => 'Chạm vào gợi ý để sửa';
+
+  @override
+  String get translateMessage => 'Dịch';
+
+  @override
+  String get exerciseCloze => 'Điền từ';
+
+  @override
+  String get exerciseClozeDesc => 'Điền từ còn thiếu vào câu ví dụ';
+
+  @override
+  String get exerciseSentence => 'Đặt câu';
+
+  @override
+  String get exerciseSentenceDesc => 'Đặt câu với từ đã học, có kiểm tra ngữ pháp';
+
+  @override
+  String get exerciseTranslation => 'Dịch Việt → Anh';
+
+  @override
+  String get exerciseTranslationDesc => 'Dịch câu tiếng Việt, so với câu gốc';
+
+  @override
+  String get practiceEmptyCloze =>
+      'Chưa có câu ví dụ nào chứa từ để tạo bài điền từ. Hãy thêm câu ví dụ cho các từ trong kho.';
+
+  @override
+  String get practiceEmptySentence => 'Kho từ đang trống. Thêm từ để luyện tập nhé.';
+
+  @override
+  String get practiceEmptyTranslation =>
+      'Chưa có câu ví dụ (từ 3 từ trở lên) để tạo bài dịch. Hãy thêm câu ví dụ cho các từ trong kho.';
+
+  @override
+  String get typeMissingWord => 'Gõ từ còn thiếu';
+
+  @override
+  String writeSentenceWith(String term) {
+    return 'Đặt một câu tiếng Anh có dùng “$term”';
+  }
+
+  @override
+  String get translateToEnglish => 'Dịch sang tiếng Anh';
+
+  @override
+  String hintMeaning(String meaning) {
+    return 'Gợi ý: $meaning';
+  }
+
+  @override
+  String useWordHint(String term) {
+    return 'Nên dùng từ: $term';
+  }
+
+  @override
+  String get skip => 'Bỏ qua';
+
+  @override
+  String get next => 'Tiếp';
+
+  @override
+  String get seeResults => 'Xem kết quả';
+
+  @override
+  String scorePoints(int score) {
+    return '$score điểm';
+  }
+
+  @override
+  String missingWord(String term) {
+    return 'Câu chưa dùng từ “$term”';
+  }
+
+  @override
+  String usedForm(String form) {
+    return 'Đã dùng: $form';
+  }
+
+  @override
+  String get correctAnswer => 'Đáp án';
+
+  @override
+  String get originalSentence => 'Câu gốc';
+
+  @override
+  String get exampleFromWords => 'Câu ví dụ trong kho';
+
+  @override
+  String get grammarNotChecked => 'Tạm thời chưa kiểm tra được ngữ pháp.';
+
+  @override
+  String get similarityNote =>
+      'Điểm dựa trên mức trùng từ với câu gốc — câu diễn đạt khác nhưng đúng vẫn có thể bị điểm thấp.';
+
+  @override
+  String averageScore(int score) {
+    return 'Điểm trung bình: $score';
+  }
+
+  @override
+  String exercisesCount(int count) {
+    return '$count bài';
+  }
+
+  @override
+  String get newRound => 'Làm lượt mới';
+
+  @override
+  String get errorTooManyRequests => 'Bạn thao tác hơi nhanh, thử lại sau ít phút nhé.';
+
+  @override
+  String get practiceDone => 'Hoàn thành lượt luyện tập!';
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get grammarLimitNote =>
+      'Kiểm tra tự động có thể bỏ sót lỗi — nhất là chia động từ theo danh từ chủ ngữ và thiếu mạo từ (a/an/the).';
 }

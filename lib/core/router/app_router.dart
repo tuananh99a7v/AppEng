@@ -8,6 +8,11 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/practice/domain/practice.dart';
+import '../../features/practice/presentation/pages/grammar_page.dart';
+import '../../features/practice/presentation/pages/lookup_page.dart';
+import '../../features/practice/presentation/pages/practice_hub_page.dart';
+import '../../features/practice/presentation/pages/practice_session_page.dart';
 import '../../features/review/domain/entities/review.dart';
 import '../../features/review/presentation/pages/review_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
@@ -55,7 +60,27 @@ GoRouter createRouter(AuthBloc authBloc) {
       GoRoute(
         path: AppRoutes.newWord,
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (_, _) => const WordFormPage(),
+        builder: (_, state) => WordFormPage(draft: state.extra as WordDraft?),
+      ),
+      GoRoute(
+        path: AppRoutes.lookupPath,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (_, state) => LookupPage(initialTerm: state.uri.queryParameters['term']),
+      ),
+      GoRoute(
+        path: AppRoutes.grammar,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (_, _) => const GrammarPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.practiceSessionPath,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (_, state) => PracticeSessionPage(
+          type: PracticeType.values.firstWhere(
+            (t) => t.name == state.uri.queryParameters['type'],
+            orElse: () => PracticeType.cloze,
+          ),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, navigationShell) => MainShell(navigationShell: navigationShell),
@@ -77,6 +102,9 @@ GoRouter createRouter(AuthBloc authBloc) {
                 ],
               ),
             ],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: AppRoutes.practice, builder: (_, _) => const PracticeHubPage())],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: AppRoutes.stats, builder: (_, _) => const StatsPage())],

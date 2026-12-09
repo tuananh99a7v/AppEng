@@ -30,6 +30,11 @@ class MainShell extends StatelessWidget {
             label: l10n.words,
           ),
           NavigationDestination(
+            icon: const Icon(Icons.school_outlined),
+            selectedIcon: const Icon(Icons.school),
+            label: l10n.practice,
+          ),
+          NavigationDestination(
             icon: const Icon(Icons.insights_outlined),
             selectedIcon: const Icon(Icons.insights),
             label: l10n.stats,

@@ -34,6 +34,7 @@ extension FailureX on Failure {
       UnauthorizedFailure() => l10n.errorUnauthorized,
       InvalidCredentialsFailure() => l10n.errorInvalidCredentials,
       ForbiddenFailure() => l10n.errorForbidden,
+      ServerFailure(statusCode: 429) => l10n.errorTooManyRequests,
       ServerFailure(:final message) => message,
       CacheFailure() || UnknownFailure() => l10n.errorUnknown,
     };

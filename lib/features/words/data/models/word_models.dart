@@ -60,6 +60,7 @@ abstract final class WordJson {
     'note': _nullIfBlank(input.note),
     'audioUrl': _nullIfBlank(input.audioUrl),
     'tags': input.tags,
+    'source': input.fromDictionary ? 'dictionary' : 'manual',
   };
 
   static Map<String, dynamic> query(WordQuery query) => {

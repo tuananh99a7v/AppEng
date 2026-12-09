@@ -13,6 +13,11 @@ import '../../features/auth/domain/usecases/register_usecase.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/cubit/login_cubit.dart';
 import '../../features/auth/presentation/cubit/register_cubit.dart';
+import '../../features/practice/data/practice_repository_impl.dart';
+import '../../features/practice/domain/practice.dart';
+import '../../features/practice/presentation/cubit/grammar_cubit.dart';
+import '../../features/practice/presentation/cubit/lookup_cubit.dart';
+import '../../features/practice/presentation/cubit/practice_session_cubit.dart';
 import '../../features/review/data/review_repository_impl.dart';
 import '../../features/review/domain/entities/review.dart';
 import '../../features/review/domain/repositories/review_repository.dart';
@@ -99,5 +104,11 @@ void _registerVocabulary() {
       (mode, _) => ReviewSessionCubit(getIt(), mode: mode),
     )
     ..registerLazySingleton<StatsRepository>(() => StatsRepositoryImpl(getIt()))
-    ..registerFactory(() => StatsCubit(getIt()));
+    ..registerFactory(() => StatsCubit(getIt()))
+    ..registerLazySingleton<PracticeRepository>(() => PracticeRepositoryImpl(getIt()))
+    ..registerFactory(() => LookupCubit(getIt()))
+    ..registerFactory(() => GrammarCubit(getIt()))
+    ..registerFactoryParam<PracticeSessionCubit, PracticeType, void>(
+      (type, _) => PracticeSessionCubit(getIt(), type: type),
+    );
 }

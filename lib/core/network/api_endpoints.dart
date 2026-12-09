@@ -20,4 +20,12 @@ abstract final class ApiEndpoints {
   static const statsSummary = '/api/Stats/summary';
   static const statsDaily = '/api/Stats/daily';
   static const settings = '/api/Settings';
+
+  // Tra từ, dịch, ngữ pháp, bài tập
+  static const lookup = '/api/Language/lookup';
+  static const translate = '/api/Language/translate';
+  static const grammar = '/api/Language/grammar';
+  static const practiceExercises = '/api/Practice/exercises';
+  static const practiceSentenceCheck = '/api/Practice/sentence/check';
+  static const practiceTranslationCheck = '/api/Practice/translation/check';
 }

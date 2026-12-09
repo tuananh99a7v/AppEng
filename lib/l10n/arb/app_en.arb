@@ -213,5 +213,127 @@
   "confirmPassword": "Confirm password",
   "passwordMismatch": "Passwords do not match",
   "passwordTooShort": "At least 8 characters",
-  "inviteCode": "Invite code"
+  "inviteCode": "Invite code",
+  "practice": "Practice",
+  "toolsSection": "Tools",
+  "exercises": "Exercises",
+  "lookupTitle": "Dictionary",
+  "lookupDesc": "Meaning, IPA, examples — save in one tap",
+  "lookupHint": "Enter an English word or phrase",
+  "lookupNotFound": "Not found in the dictionary — the meaning below is a machine translation.",
+  "lookupNoTranslation": "Vietnamese meaning is unavailable right now.",
+  "suggestedMeaning": "Suggested meaning",
+  "definitions": "Definitions",
+  "synonyms": "Synonyms",
+  "saveToWords": "Save to my words",
+  "alreadyInWords": "Already in your words",
+  "openWord": "Open",
+  "autofill": "Fill from dictionary",
+  "autofillDone": "Filled from the dictionary — please review before saving",
+  "grammarTitle": "Grammar check",
+  "grammarDesc": "Find mistakes and get suggestions",
+  "grammarHint": "Type an English sentence or paragraph",
+  "noIssues": "No issues found",
+  "issuesFound": "{count} issue(s) found",
+  "@issuesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "issueGrammar": "Grammar",
+  "issueSpelling": "Spelling",
+  "issuePunctuation": "Punctuation",
+  "issueStyle": "Style",
+  "tapToApply": "Tap a suggestion to apply it",
+  "translateMessage": "Translate",
+  "exerciseCloze": "Fill in the blank",
+  "exerciseClozeDesc": "Complete your example sentences",
+  "exerciseSentence": "Make a sentence",
+  "exerciseSentenceDesc": "Use a word in your own sentence, grammar-checked",
+  "exerciseTranslation": "Translate VI → EN",
+  "exerciseTranslationDesc": "Translate Vietnamese sentences, compared with the original",
+  "practiceEmptyCloze": "No example sentence contains its word yet. Add examples to your words to get fill-in-the-blank exercises.",
+  "practiceEmptySentence": "Your word list is empty. Add some words to practise.",
+  "practiceEmptyTranslation": "No example sentences (3+ words) to translate yet. Add examples to your words.",
+  "typeMissingWord": "Type the missing word",
+  "writeSentenceWith": "Write an English sentence using “{term}”",
+  "@writeSentenceWith": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "translateToEnglish": "Translate into English",
+  "hintMeaning": "Hint: {meaning}",
+  "@hintMeaning": {
+    "placeholders": {
+      "meaning": {
+        "type": "String"
+      }
+    }
+  },
+  "useWordHint": "Try to use: {term}",
+  "@useWordHint": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "skip": "Skip",
+  "next": "Next",
+  "seeResults": "See results",
+  "scorePoints": "{score} points",
+  "@scorePoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "missingWord": "Your sentence doesn't use “{term}”",
+  "@missingWord": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "usedForm": "Used: {form}",
+  "@usedForm": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "correctAnswer": "Answer",
+  "originalSentence": "Original sentence",
+  "exampleFromWords": "Example from your words",
+  "grammarNotChecked": "Grammar couldn't be checked right now.",
+  "similarityNote": "Scored by word overlap with the original — a correct paraphrase may score lower.",
+  "averageScore": "Average score: {score}",
+  "@averageScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "exercisesCount": "{count} exercises",
+  "@exercisesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newRound": "New round",
+  "errorTooManyRequests": "Too many requests — please try again in a minute.",
+  "practiceDone": "Round complete!",
+  "close": "Close",
+  "grammarLimitNote": "Automatic checking can miss mistakes — especially subject–verb agreement with nouns and missing articles (a/an/the)."
 }

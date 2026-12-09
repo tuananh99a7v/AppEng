@@ -374,4 +374,205 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteCode => 'Invite code';
+
+  @override
+  String get practice => 'Practice';
+
+  @override
+  String get toolsSection => 'Tools';
+
+  @override
+  String get exercises => 'Exercises';
+
+  @override
+  String get lookupTitle => 'Dictionary';
+
+  @override
+  String get lookupDesc => 'Meaning, IPA, examples — save in one tap';
+
+  @override
+  String get lookupHint => 'Enter an English word or phrase';
+
+  @override
+  String get lookupNotFound =>
+      'Not found in the dictionary — the meaning below is a machine translation.';
+
+  @override
+  String get lookupNoTranslation => 'Vietnamese meaning is unavailable right now.';
+
+  @override
+  String get suggestedMeaning => 'Suggested meaning';
+
+  @override
+  String get definitions => 'Definitions';
+
+  @override
+  String get synonyms => 'Synonyms';
+
+  @override
+  String get saveToWords => 'Save to my words';
+
+  @override
+  String get alreadyInWords => 'Already in your words';
+
+  @override
+  String get openWord => 'Open';
+
+  @override
+  String get autofill => 'Fill from dictionary';
+
+  @override
+  String get autofillDone => 'Filled from the dictionary — please review before saving';
+
+  @override
+  String get grammarTitle => 'Grammar check';
+
+  @override
+  String get grammarDesc => 'Find mistakes and get suggestions';
+
+  @override
+  String get grammarHint => 'Type an English sentence or paragraph';
+
+  @override
+  String get noIssues => 'No issues found';
+
+  @override
+  String issuesFound(int count) {
+    return '$count issue(s) found';
+  }
+
+  @override
+  String get issueGrammar => 'Grammar';
+
+  @override
+  String get issueSpelling => 'Spelling';
+
+  @override
+  String get issuePunctuation => 'Punctuation';
+
+  @override
+  String get issueStyle => 'Style';
+
+  @override
+  String get tapToApply => 'Tap a suggestion to apply it';
+
+  @override
+  String get translateMessage => 'Translate';
+
+  @override
+  String get exerciseCloze => 'Fill in the blank';
+
+  @override
+  String get exerciseClozeDesc => 'Complete your example sentences';
+
+  @override
+  String get exerciseSentence => 'Make a sentence';
+
+  @override
+  String get exerciseSentenceDesc => 'Use a word in your own sentence, grammar-checked';
+
+  @override
+  String get exerciseTranslation => 'Translate VI → EN';
+
+  @override
+  String get exerciseTranslationDesc =>
+      'Translate Vietnamese sentences, compared with the original';
+
+  @override
+  String get practiceEmptyCloze =>
+      'No example sentence contains its word yet. Add examples to your words to get fill-in-the-blank exercises.';
+
+  @override
+  String get practiceEmptySentence => 'Your word list is empty. Add some words to practise.';
+
+  @override
+  String get practiceEmptyTranslation =>
+      'No example sentences (3+ words) to translate yet. Add examples to your words.';
+
+  @override
+  String get typeMissingWord => 'Type the missing word';
+
+  @override
+  String writeSentenceWith(String term) {
+    return 'Write an English sentence using “$term”';
+  }
+
+  @override
+  String get translateToEnglish => 'Translate into English';
+
+  @override
+  String hintMeaning(String meaning) {
+    return 'Hint: $meaning';
+  }
+
+  @override
+  String useWordHint(String term) {
+    return 'Try to use: $term';
+  }
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get seeResults => 'See results';
+
+  @override
+  String scorePoints(int score) {
+    return '$score points';
+  }
+
+  @override
+  String missingWord(String term) {
+    return 'Your sentence doesn\'t use “$term”';
+  }
+
+  @override
+  String usedForm(String form) {
+    return 'Used: $form';
+  }
+
+  @override
+  String get correctAnswer => 'Answer';
+
+  @override
+  String get originalSentence => 'Original sentence';
+
+  @override
+  String get exampleFromWords => 'Example from your words';
+
+  @override
+  String get grammarNotChecked => 'Grammar couldn\'t be checked right now.';
+
+  @override
+  String get similarityNote =>
+      'Scored by word overlap with the original — a correct paraphrase may score lower.';
+
+  @override
+  String averageScore(int score) {
+    return 'Average score: $score';
+  }
+
+  @override
+  String exercisesCount(int count) {
+    return '$count exercises';
+  }
+
+  @override
+  String get newRound => 'New round';
+
+  @override
+  String get errorTooManyRequests => 'Too many requests — please try again in a minute.';
+
+  @override
+  String get practiceDone => 'Round complete!';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get grammarLimitNote =>
+      'Automatic checking can miss mistakes — especially subject–verb agreement with nouns and missing articles (a/an/the).';
 }

@@ -65,6 +65,16 @@ class _WordsViewState extends State<_WordsView> {
     );
   }
 
+  /// Tra từ có thể lưu từ mới vào kho → tải lại danh sách khi quay về.
+  Future<void> _openLookup() async {
+    final term = _searchController.text.trim();
+    await context.push<void>(AppRoutes.lookup(term.isEmpty ? null : term));
+    if (!mounted) return;
+    final cubit = context.read<WordsListCubit>();
+    await cubit.load();
+    await cubit.loadTags();
+  }
+
   Future<void> _open(String location) async {
     final changed = await context.push<bool>(location);
     if (changed == true && mounted) {
@@ -80,6 +90,13 @@ class _WordsViewState extends State<_WordsView> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.words),
+        actions: [
+          IconButton(
+            tooltip: l10n.lookupTitle,
+            icon: const Icon(Icons.manage_search),
+            onPressed: _openLookup,
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(64),
           child: Padding(

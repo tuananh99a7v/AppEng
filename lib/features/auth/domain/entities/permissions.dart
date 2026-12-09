@@ -13,4 +13,7 @@ abstract final class Permissions {
   static const vocabularyCreate = 'Vocabulary.Create';
   static const vocabularyUpdate = 'Vocabulary.Update';
   static const vocabularyDelete = 'Vocabulary.Delete';
+
+  /// Tra từ điển, dịch, kiểm tra ngữ pháp, bài tập.
+  static const languageUse = 'Language.Use';
 }

@@ -150,6 +150,7 @@ class WordInput extends Equatable {
     this.note,
     this.audioUrl,
     this.tags = const [],
+    this.fromDictionary = false,
   });
 
   final String term;
@@ -161,8 +162,21 @@ class WordInput extends Equatable {
   final String? audioUrl;
   final List<String> tags;
 
+  /// Lấy từ màn tra từ điển (lưu nguồn để thống kê sau này). Chỉ có tác dụng khi thêm mới.
+  final bool fromDictionary;
+
   @override
-  List<Object?> get props => [term, meaning, partOfSpeech, ipa, examples, note, audioUrl, tags];
+  List<Object?> get props => [
+    term,
+    meaning,
+    partOfSpeech,
+    ipa,
+    examples,
+    note,
+    audioUrl,
+    tags,
+    fromDictionary,
+  ];
 }
 
 enum WordSort { newest, oldest, term, due }
