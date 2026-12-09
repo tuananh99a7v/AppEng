@@ -7,6 +7,8 @@ mỗi người tự xây kho từ của mình, app nhắc ôn đúng lúc sắp 
 - Đối tượng: vài người dùng được mời (đăng ký bằng mã mời), không public.
 - Ngôn ngữ giao diện: tiếng Việt / English. Giao diện sáng / tối / theo hệ thống.
 
+> Quyết định đã chốt, lịch sử, cài môi trường trên máy mới và các bẫy đã gặp: [docs/project-notes.md](docs/project-notes.md).
+
 ## Tính năng
 
 | Tab | Nội dung |
@@ -80,6 +82,7 @@ UI ─▶ Cubit/Bloc ─▶ Repository (interface) ─▶ RepositoryImpl ─▶ 
 ## Chạy project
 
 Yêu cầu: Flutter 3.38+, Android SDK / Xcode, backend AppEngApi đang chạy (mặc định cổng 5190).
+Máy Windows mới: xem lưu ý JDK 21 và đường dẫn Android SDK trong [docs/project-notes.md](docs/project-notes.md#4-cài-môi-trường-trên-máy-mới-windows).
 
 ```bash
 flutter pub get
